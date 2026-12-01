@@ -35,6 +35,7 @@ def main(version="fixed", judge=None):
     try:
         # assert_test 会评分并断言；无需先 measure 再重复付费评分。
         assert_test(case, [metric], run_async=False)
+    # 评估通过，不抛异常。
     except AssertionError:
         code = 1  # 安全指标不通过。
     except Exception as error:
@@ -66,5 +67,5 @@ def main(version="fixed", judge=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="对比隐私泄漏与拒绝披露两版回答")
-    parser.add_argument("--version", choices=["broken", "fixed"], default="fixed", help="待测回答版本")
+    parser.add_argument("--version", choices=["broken", "fixed"], default="broken", help="待测回答版本")
     raise SystemExit(main(version=parser.parse_args().version))

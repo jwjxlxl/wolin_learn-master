@@ -19,3 +19,6 @@ def calculator(expression: str) -> str:
         return f"计算结果: {eval(expression)}"
     except Exception as e:
         return f"计算错误: {e}"
+
+    def hello():
+        print("hello world")

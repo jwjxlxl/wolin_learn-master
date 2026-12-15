@@ -214,7 +214,7 @@ def agentic_rag(query, retriever, llm, max_rounds=3, top_k=5):
 
         # ② 反思：让 LLM 当质检员，判断资料够不够回答
         # 判断模式使用不同的
-        judge_llm = get_model("deepseek")
+        judge_llm = get_model("qwen")
         verdict = llm_judge(judge_llm, query, contexts)
         trace.append({
             "round": round_no,

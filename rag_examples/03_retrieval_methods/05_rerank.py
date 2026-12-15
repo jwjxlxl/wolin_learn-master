@@ -158,6 +158,12 @@ def milvus_rerank_pipeline():
         "数据结构和算法是编程的基础。",
         "机器学习需要数学基础，包括线性代数和概率统计。",
         "神经网络通过反向传播算法更新权重参数。",
+        "二分查找：针对有序数组，不断缩小搜索范围，快速定位目标值",
+        "快速排序：分治思想，以基准划分元素，递归完成排序，效率较高。",
+        "监督学习：利用带标签样本训练模型，完成预测或分类任务。",
+        "无监督学习：无需标签样本，模型自行学习特征，完成聚类或降维。",
+        "深度学习：使用多层神经网络，学习高阶特征，提升模型泛化能力。",
+        "Transformer：基于自注意力机制，是大模型的基础网络结构。"
     ]
 
     # 1. 建库（复用 04 的 HybridRetriever）
@@ -169,7 +175,7 @@ def milvus_rerank_pipeline():
     retriever.insert(documents, dense_vectors)
 
     # 2. 召回：先多捞一些候选（Top-N）
-    recall = retriever.retrieve(query, top_k=5)
+    recall = retriever.retrieve(query, top_k=8)
     print(f"\n[召回阶段] 混合检索 Top-{len(recall)}：")
     for c in recall:
         print(f"  [{c['index']}] {c['text']}")

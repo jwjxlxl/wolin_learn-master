@@ -99,6 +99,17 @@ def simple_two_node_graph():
         }
 
     # 3. 构建图：连接节点
+    '''
+        相当于：
+        graph = StateGraph(GraphState)
+        graph.add_node("n1", greet)
+        graph.add_node("n2", respond)
+        graph.add_edge(START, "n1")
+        graph.add_edge("n1", "n2")
+        graph.add_edge("n2", END)
+        graph.compile()
+    
+    '''
     graph = (
         StateGraph(GraphState)
         # 添加节点， 第一个参数是节点的名称，第二个参数是这个节点对应的函数

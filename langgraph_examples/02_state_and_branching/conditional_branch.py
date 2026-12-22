@@ -32,6 +32,7 @@ from langgraph_examples.utils.graph_helpers import save_graph_png
   条件边（Conditional Edge）：A → (判断) → B 或 C 或 D（根据条件选择）
 
   .add_conditional_edges(源节点, 路由函数, 映射字典)
+  .add_conditional_edges(A, router, {"1": B, "2": C, "3": D})
 
   执行过程：
     1. 流程走到"源节点"后，调用路由函数 route(state)
@@ -91,6 +92,7 @@ def conditional_branch_graph():
         print(f"  [节点: classify] 文本 '{text}' → 分类: {category}")
         return {"category": category}
 
+    # 负责正面回复的节点，只返回reply属性
     def positive_reply(state: SentimentState):
         """正面回复节点"""
         print("  [节点: positive_reply] 生成正面回复")
@@ -121,17 +123,17 @@ def conditional_branch_graph():
         StateGraph(SentimentState)
         # 添加节点
         .add_node("classify", classify)
-        .add_node("positive_reply", positive_reply)
+        .add_node("p1", positive_reply)
         .add_node("negative_reply", negative_reply)
         .add_node("neutral_reply", neutral_reply)
         .add_edge(START, "classify")
         # 条件边：路由函数决定走哪个回答节点
         .add_conditional_edges("classify", route, {
-            "positive_reply": "positive_reply",
+            "positive_reply": "p1",
             "negative_reply": "negative_reply",
             "neutral_reply": "neutral_reply",
         })
-        .add_edge("positive_reply", END)
+        .add_edge("p1", END)
         .add_edge("negative_reply", END)
         .add_edge("neutral_reply", END)
         .compile()

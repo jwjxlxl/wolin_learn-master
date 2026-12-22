@@ -83,7 +83,7 @@ from utils.model_utils import get_qwen_client, get_model
     .add_edge("tool_node", "llm_call")
     .compile()
 
-create_react_agent() 底层做的事（就是下方示例手动写的代码）：
+create_agent() 底层做的事（就是下方示例手动写的代码）：
   1. 用 MessagesState 管理消息（Annotated[list, add_messages]）
   2. 创建 llm_call 节点（调用带工具的模型）
   3. 创建 tool_node 节点（执行工具调用）
@@ -178,7 +178,10 @@ def multi_tool_agent():
         for tc in last_msg.tool_calls:
             func = tools_by_name[tc["name"]]
             results.append(ToolMessage(
-                # func.invoke 相当于  func("北京")
+                # 用户问题：(3 + 4) * 7 等于多少？
+                # 工具调用：add(3, 4)  乘法(7 , 7)
+                # func.invoke(tc["args"])  ->  add.invoke(3, 4)
+                # content  = 7
                 content=str(func.invoke(tc["args"])),
                 tool_call_id=tc["id"]
             ))
@@ -205,7 +208,7 @@ def multi_tool_agent():
     save_graph_png(agent, "agent_react.png")
 
     # 3. 测试复杂问题（需要多次工具调用）
-    print("【用户提问】(3 + 4) × 5 等于多少？")
+    print("【用户提问】(3 + 4) × 5 + （10-3） * 8 + （12*2） 等于多少？")
     result = agent.invoke({"messages": [HumanMessage(content="(3 + 4) × 5 等于多少？")]})
     final_msg = result["messages"][-1]
     print(f"【Agent 回答】{final_msg.content}")

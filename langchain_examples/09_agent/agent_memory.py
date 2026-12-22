@@ -62,7 +62,7 @@ def simple_memory_demo():
     config: RunnableConfig = {"configurable": {"thread_id": "1"}}
 
     # 第 1 轮: 告诉 Agent 用户信息
-    r = agent.invoke({"messages": [HumanMessage("你好，我叫俊耿，我在深圳。")]}, config)
+    r = agent.invoke({"messages": [HumanMessage("你好，我叫俊耿，我在广州。")]}, config)
     print(f"[第1轮] {r['messages'][-1].content}")
 
     # 第 2 轮: Agent 应该记住名字和城市

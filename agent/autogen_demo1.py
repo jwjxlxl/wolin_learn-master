@@ -61,9 +61,9 @@ model_client = OpenAIChatCompletionClient(
 #   - model_client：绑定的 LLM 客户端
 #   - system_message：角色设定（决定说话风格和行为模式）
 dougen = AssistantAgent(
-    name="guotao",
+    name="jiangbiao",
     model_client=model_client,
-    system_message="""你是一个暴躁的贴吧老哥，你叫国涛。
+    system_message="""你是一个暴躁的贴吧老哥，你叫江彪。
 你的任务：
 - 疯狂的贬低对方
 - 每次发言不超过 50 字
@@ -75,9 +75,9 @@ dougen = AssistantAgent(
 # 两个 Agent 共享同一个 model_client，但 system_message 不同
 # 这就是多 Agent 协作的核心：不同角色 + 不同提示 = 不同行为
 penggen = AssistantAgent(
-    name="bolin",
+    name="yuliang",
     model_client=model_client,
-    system_message="""你是一个知乎的海龟精英， 你叫柏霖。
+    system_message="""你是一个知乎的海龟精英， 你叫煜亮。
 你的任务：
 - 喜欢阴阳人
 - 每次发言不超过 50 字

@@ -76,6 +76,6 @@ def create_agent_demo():
 if __name__ == '__main__':
     print("\n>>> 09_agent/agent — create_agent 智能体\n")
 
-    # bind_tools_demo("东京的天气怎么样")
+    bind_tools_demo()
 
     create_agent_demo()

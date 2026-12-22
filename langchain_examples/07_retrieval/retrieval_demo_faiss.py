@@ -30,7 +30,7 @@ embeddings = DashScopeEmbeddings(model="text-embedding-v3")
 store = FAISS.from_documents(chunks, embeddings)
 
 # 语义搜索: "人工智能相关的技术" 应该找到 ai 来源的文档
-query = "AI0824班最帅的是谁？"
+query = "AI1015班最帅的是谁？"
 results = store.similarity_search(query, k=3)
 
 print(f"搜索: '{query}'\n")

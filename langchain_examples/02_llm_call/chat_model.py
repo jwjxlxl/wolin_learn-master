@@ -81,6 +81,13 @@ def multiturn_demo():
     response = model.invoke(messages)
     print(f"[第2轮] {response.content}")
 
+    first_message = messages[0]
+    # 判断messages中的条数
+    if len(messages) > 10:
+        messages = messages[-5:]
+
+    messages = first_message + messages[-5:]
+
 
 # =============================================================================
 # 主程序入口

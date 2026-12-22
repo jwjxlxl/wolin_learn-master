@@ -103,7 +103,13 @@ def unified_model_demo():
     print(f"\n-- 示例 3: 统一模型封装")
 
     # 切换模型只需改这一行: "ollama" / "qwen" / "deepseek"
-    model = get_model("ollama")
+    '''
+        model = get_model("qwen")
+        获取一个大模型的实例，进行了封装，获取实例的时候并不知道实例是如何创建出来的
+        在软件开发中叫做工厂模式
+        设计模式
+    '''
+    model = get_model("qwen")
     response = model.invoke("你好，请用一句话介绍你自己。")
     print(f"回复: {response.content}")
 

@@ -18,12 +18,18 @@
 
 import sys
 import os
+
+from langchain_openai import ChatOpenAI
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../..'))
 
-from utils.model_utils import setup_encoding
+from utils.model_utils import setup_encoding, get_qwen_client
 setup_encoding()
 
 from langchain_ollama import ChatOllama
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 # =============================================================================
@@ -49,7 +55,6 @@ def simplest_call():
 
     # 第 3 行：取出纯文本内容并打印
     print(response.content)
-    print()
 
 
 # =============================================================================
@@ -71,9 +76,6 @@ def cloud_api_call():
     try:
         from langchain_openai import ChatOpenAI
         import os
-        from dotenv import load_dotenv
-
-        load_dotenv()
 
         # 检查是否配置了 API Key
         api_key = os.getenv("ALIYUN_API_KEY")
@@ -98,6 +100,30 @@ def cloud_api_call():
         print("提示：pip install langchain-openai")
         print()
 
+from langchain.agents import create_agent
+from langchain.tools import tool
+
+@tool
+def get_weather(city: str) -> str:
+    """Get weather for a given city."""
+    return f"It's always sunny in {city}!"
+
+def quick_start():
+    # 统一入口：内部会 load_dotenv() 读取 .env，未配置 Key 时打印指引并返回 None
+    cloud_model = get_qwen_client()
+    if cloud_model is None:
+        return
+
+    agent = create_agent(
+        model=cloud_model,
+        tools=[get_weather],
+        system_prompt="You are a helpful assistant",
+    )
+
+    result = agent.invoke(
+        {"messages": [{"role": "user", "content": "请问北京的天气?"}]}
+    )
+    print(result["messages"][-1].content_blocks)
 
 # =============================================================================
 # 示例 3: 流式输出 — 像打字机一样逐字显示
@@ -145,3 +171,5 @@ if __name__ == '__main__':
     # cloud_api_call()
 
     streaming_call()
+
+    # quick_start()

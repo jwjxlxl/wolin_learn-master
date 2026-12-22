@@ -74,6 +74,7 @@ def get_model(provider: str = None, **model_options):
             "base_url": "https://api.deepseek.com",
             **model_options,
         })
+    # 增加智普的模型，增加GPT模型
 
     else:
         raise ValueError(f"不支持的服务商: {provider}")

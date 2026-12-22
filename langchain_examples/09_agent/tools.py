@@ -42,11 +42,10 @@ def basic_tool():
 
     print(f"\n-- 示例 1: @tool 装饰器基础")
 
-    @tool(name_or_callable="search_tiqi")
+    @tool(name_or_callable="search_weather")
     def get_weather(city: str) -> str:
         """
-        查询指定城市的天气信息。
-        哈哈哈
+        查询指定城市的天气信息。hahah
 
         Args:
             city: 城市名称，如"北京"、"上海"， 字符串类型

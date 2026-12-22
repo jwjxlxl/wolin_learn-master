@@ -1,4 +1,4 @@
-from langchain_community.document_loaders import TextLoader
+from langchain_community.document_loaders import TextLoader, PDFLoader, MarkdownLoader, HTMLLoader
 from langchain_community.embeddings import DashScopeEmbeddings
 from langchain_community.vectorstores.milvus import Milvus
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -23,7 +23,7 @@ documents = loader.load()
 splitter = RecursiveCharacterTextSplitter(
     chunk_size=500,      # 每片约 500 token
     chunk_overlap=20,    # 切片间重叠 20 token（防止信息在边界丢失）
-    separators=["\n\n", "\n", "。", "，", " "]
+    separators=["\n\n", "\n", "。", ".", "，", " "]
 )
 chunks = splitter.split_documents(documents)
 

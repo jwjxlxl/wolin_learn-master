@@ -161,7 +161,7 @@ def summarization_middleware_demo():
     """
     print(f"\n-- 示例 2: SummarizationMiddleware — 长对话自动摘要")
 
-    # 构造一段"已经聊了很久"的历史（3 轮问答，6 条消息）
+    # 构造一段"已经聊了很久"的历史（5 轮问答，10 条消息）
     history = [
         HumanMessage("什么是 LangChain？"),
         AIMessage("LangChain 是一个开发大模型应用的框架，提供模型调用、提示词模板、链式组合等组件。"),
@@ -169,6 +169,10 @@ def summarization_middleware_demo():
         AIMessage("Agent 是让大模型自主决定调用哪些工具、按什么顺序执行，直到完成任务的程序。"),
         HumanMessage("什么是 RAG？"),
         AIMessage("RAG 是检索增强生成：先从知识库检索相关内容，再交给模型生成有依据的回答。"),
+        HumanMessage("什么是 LangGraph？"),
+        AIMessage("LangGraph 是 LangChain 的图形化开发工具，支持可视化编辑、自动生成代码、实时预览等功能。"),
+        HumanMessage("什么是 LangGraph 的图形化开发工具？"),
+        AIMessage("LangGraph 的图形化开发工具是一种基于浏览器的可视化编辑器，支持实时预览、自动生成代码、代码导出等功能。"),
     ]
     question = HumanMessage("用一句话概括我们刚才聊的共同主题。")
 
@@ -181,13 +185,13 @@ def summarization_middleware_demo():
         middleware=[
             SummarizationMiddleware(
                 model=model,              # 用于生成摘要的模型（生产中常换更便宜的模型）
-                trigger=("messages", 4),  # 历史消息数 ≥ 4 时触发摘要
+                trigger=("messages", 6),  # 历史消息数 ≥ 4 时触发摘要
                 keep=("messages", 2),     # 触发后只保留最近 2 条原始消息
             ),
         ],
     )
 
-    print(f"  invoke 前消息数: {len(history) + 1}（3 轮历史 + 1 个新问题，≥ 4 必触发摘要）")
+    print(f"  invoke 前消息数: {len(history) + 1}（5 轮历史 + 1 个新问题，≥ 6 必触发摘要）")
     r = agent.invoke({"messages": history + [question]})
 
     messages = r["messages"]
@@ -235,9 +239,10 @@ def call_limit_middleware_demo():
         tools=[get_weather],
         system_prompt="你是一个有用的助手。需要查询天气时必须调用工具。",
         middleware=[
+            # 自定义的中间件，用于模型调用次数的计数
             count_calls,
             ModelCallLimitMiddleware(
-                run_limit=1,             # 每次 invoke 最多允许 1 次模型调用
+                run_limit=2,             # 每次 invoke 最多允许 1 次模型调用
                 exit_behavior="end",     # 超限时优雅终止并注入说明消息
             ),
         ],
@@ -257,6 +262,13 @@ def call_limit_middleware_demo():
 # =============================================================================
 # 主程序入口
 # =============================================================================
+class Student():
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+def isinstance_demo(n1):
+    print(isinstance(n1, Student))
 
 if __name__ == '__main__':
     print("\n>>> 09_agent/middleware — 中间件拦截器\n")
@@ -265,3 +277,6 @@ if __name__ == '__main__':
     # langchain 内置的用来汇总历史对话消息的中间件
     # summarization_middleware_demo()
     call_limit_middleware_demo()
+
+    # s1 = Student("张三", 18)
+    # isinstance_demo(s1)

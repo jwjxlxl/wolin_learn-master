@@ -119,7 +119,7 @@ def explain_ragas_metrics():
 │                                                         │
 │   用户问题                                               │
 │      ↓                                                  │
-│   [检索器] → Context Precision + Recall                 │
+│   [检索器] → Context Precision + Recall@80                 │
 │      ↓                                                  │
 │   检索上下文 + 问题                                      │
 │      ↓                                                  │
@@ -793,12 +793,7 @@ if __name__ == "__main__":
 
     # 3. 讲解数据集构建
     # explain_eval_dataset()
-
-    # 4. 演示评估计算（离线原理版：关键词法，无需 API Key）
-    print("\n" + "=" * 60)
-    print("第四部分：评估演示（离线原理版，无需 API Key）")
-    print("=" * 60)
-
+    '''
     evaluator = RAGEvaluator()
 
     # 添加模拟测试用例
@@ -846,9 +841,9 @@ if __name__ == "__main__":
             return "无法回答。"
 
     # 运行评估
-    # result = evaluator.evaluate_all(mock_retrieval, mock_generation)
-    # evaluator.print_report(result)
-
+    result = evaluator.evaluate_all(mock_retrieval, mock_generation)
+    evaluator.print_report(result)
+    '''
     # 5. 最佳实践
     # evaluation_best_practices()
 

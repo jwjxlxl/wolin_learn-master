@@ -73,7 +73,12 @@ ORDER_DATA = {
         "订单": "已发货",
         "物流": "预计明日送达",
         "售后": "签收后七天内可申请退换",
-    }
+    },
+    "ORD-002": {
+            "订单": "待发货",
+            "物流": "未知",
+            "售后": "七天无理由",
+        },
 }
 
 
@@ -105,14 +110,29 @@ def parallel_order_lookup():
         例如："sources": ["订单", "物流"]
         [
             Send("lookup", {"order_id": "ORD-001", "source": "订单"}),
-            Send("lookup", {"order_id": "ORD-001", "source": "物流"}),
-            Send("lookup", {"order_id": "ORD-001", "source": "售后"}),
+            Send("lookup", {"order_id": "ORD-001", "source": "物流"})
         ]
         """
+        # return [
+        #     Send("lookup", {"order_id": state["order_id"], "source": source})
+        #     for source in state["sources"]
+        # ]
+
         return [
-            Send("lookup", {"order_id": state["order_id"], "source": source})
-            for source in state["sources"]
+            Send("search_orderid", {"order_id": state["order_id"]}),
+            Send("search_wuliu", {"order_id": state["order_id"]}),
+            Send("search_aftersale", {"order_id": state["order_id"]})
         ]
+
+
+    def search_order_id():
+        # 查询订单信息
+        pass
+
+    def  search_wuliu():
+        pass # 查询物流
+
+
 
     def lookup(state: WorkerState):
         """工人节点：被调用 N 次（N = sources 长度），每次只查自己那份数据。
@@ -147,8 +167,8 @@ def parallel_order_lookup():
 
     # 初始状态必须把所有字段都给全，尤其 results 要给空列表作为汇聚起点
     result = graph.invoke({
-        "order_id": "ORD-001",
-        "sources": ["订单", "物流", "售后"],
+        "order_id": "ORD-002",
+        "sources": ["订单", "物流"],
         "results": [],
         "summary": "",
     })

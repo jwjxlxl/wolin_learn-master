@@ -19,17 +19,23 @@ class RouteDecision(BaseModel):
     )
 
 
+# 定义存储信息的状态机
 class RoutingState(TypedDict):
+    # 存储原始问题
     question: str
+    # 存储对问题的分类的结果
     category: str
+    # 最终的回复结果
     result: str
 
 
 def routing_demo(provider: str = "ollama"):
     """与规则分支相比，只把分类步骤换成 LLM，条件边写法不变。"""
     print("\n-- 示例 1: 客服问题智能路由")
+    # classifier 是一个llm实例，带有结构化输出的llm实例，遵从RouterDecision规范
     classifier = get_model(provider).with_structured_output(RouteDecision)
 
+    # 构建问题分类器
     def classify(state: RoutingState):
         decision = classifier.invoke(f"请分类这条客服问题：{state['question']}")
         return {"category": decision.category}

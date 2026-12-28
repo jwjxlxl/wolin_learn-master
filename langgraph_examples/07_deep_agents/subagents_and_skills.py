@@ -75,7 +75,7 @@ def skills_loading():
 
     # 2. 创建技能：每个技能一个子目录，SKILL.md 放子目录内
     # 注意：直接放在 skills_dir 根目录会被静默跳过（deepagents 只扫描子目录）
-    skill_subdir = os.path.join(skills_dir, "code-review")
+    skill_subdir = os.path.join(skills_dir, "code-review-ai1015")
     os.makedirs(skill_subdir, exist_ok=True)
 
     # SKILL.md 遵循 Agent Skills 标准格式：

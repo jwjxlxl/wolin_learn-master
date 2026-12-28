@@ -118,7 +118,6 @@ if __name__ == "__main__":
     # 首次 invoke：跑到 confirm 的 interrupt() 处自动暂停
     result = graph.invoke({"price": 100, "stage": "", "notes": []}, config=config)
     print(f"  暂停时 price = {result.get('price')}，stage = {result.get('stage')!r}")
-
     # 用 get_state 查看「当前停在哪个节点」
     snapshot = graph.get_state(config)
     print(f"  当前 next（待执行节点）：{snapshot.next}")
@@ -134,7 +133,7 @@ if __name__ == "__main__":
         cid = hist.config["configurable"].get("checkpoint_id", "")
         meta = hist.metadata
         print(f"  [{i}] step={meta.get('step')}, source={meta.get('source')}, "
-              f"checkpoint_id={cid[:8]}…, next={hist.next}")
+              f"checkpoint_id={cid}…, next={hist.next}")
         print(f"      values={hist.values}")
     print("  结论：")
     print("   · 时机：每执行完一个 super-step（一批节点，直到需要暂停/输入处）就写一个检查点")

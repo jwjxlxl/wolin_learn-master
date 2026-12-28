@@ -15,6 +15,10 @@
 import sys
 import os
 import io
+
+from mcp_examples.local_weather_server import get_weather
+from utils import get_model
+
 if sys.stdout.encoding != 'utf-8':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 # 确保项目根目录可导入（用于 utils/ 共享模块）
@@ -76,12 +80,13 @@ def supervisor_with_llm():
         work_product: str
         all_products: list
         iteration: int
-
+    # 定义中枢Agent的节点
     def supervisor(state: SupervisorState):
         """项目经理：用 LLM 决定下一个工人。"""
         iteration = state["iteration"]
         task = state["task"]
 
+        # 设置迭代的上限，防止无限循环
         if iteration >= 10:
             print(f"  [项目经理] 迭代次数达上限，强制完成")
             return Command(goto=END, update={
@@ -89,11 +94,13 @@ def supervisor_with_llm():
                 "all_products": state["all_products"] + ["（迭代上限，强制完成）"],
             })
 
+        # 以后写代码的时候，不允许出现print
+        # 写日志 logging.debug()
         print(f"  [项目经理] 第 {iteration + 1} 轮分配")
         print(f"    任务: {task}")
         if state.get("work_product"):
             print(f"    最新产出: {state['work_product'][:60]}...")
-
+        # age: int
         decision: SupervisorDecision = supervisor_model.invoke(
             f"你是软件开发项目经理。当前任务：{task}。"
             f"已有工作进展：{state.get('all_products', [])}。"
@@ -186,7 +193,7 @@ def supervisor_with_llm():
 
     # ===== 测试 =====
     tasks = [
-        "写一个函数，实现对列表进行冒泡排序功能，返回新的 列表"
+        "帮我写一个前后端的系统，可以实现学生的管理"
     ]
 
     for task in tasks:

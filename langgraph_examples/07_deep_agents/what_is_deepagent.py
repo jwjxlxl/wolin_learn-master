@@ -4,7 +4,7 @@
 #
 # 学完本文件你将能够：
 #   ✅ 理解 DeepAgents 的定位：LangGraph 之上的"开箱即用" Agent 框架
-#   ✅ 理解 DeepAgents 与 create_react_agent() 和手动 StateGraph 的关系
+#   ✅ 理解 DeepAgents 与 create_agent() 和手动 StateGraph 的关系
 #   ✅ 知道 DeepAgents 的六大核心内置能力
 #   ✅ 判断何时用 DeepAgents，何时用手动构建
 #

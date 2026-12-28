@@ -73,7 +73,7 @@ def agent_with_filesystem():
     # 4. 让 Agent 创建文件
     result = agent.invoke({
         "messages": [HumanMessage(
-            content="在工作目录下创建一个cal.py文件，实现一个冒泡排序的函数"
+            content="在工作目录下一个demo.py文件，实现一个冒泡排序的函数, 接受一个list，实现去重和排序后返回一个list"
         )]
     })
 

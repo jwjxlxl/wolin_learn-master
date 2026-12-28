@@ -66,7 +66,7 @@ flowchart TD
 | 数据 | 唯一属主 | 派生 / 消费方 | 明确禁止 |
 |---|---|---|---|
 | 完整对话记录 | MySQL `chat_message` | 窗口组装（读取时视图）、周摘要输入 | 禁止存入 Milvus / Redis |
-| 短期窗口 | （无独立存储）从 `chat_message` 按 seq 派生 | prepare 节点注入 | 禁止把窗口独立持久化（它只是查询视图） |
+| 短期窗口 | （无独立存储）从 `chat_message` 按 seq 派生 | prepare 节点注入 | 禁止把窗口独立持久化（它只是查询视图）(可以存储在Redis中) |
 | 中期周摘要 | MySQL `mem_entry`（memory_type='mid'） | 注入渲染 | 禁止进 Milvus（按周键主键直达，无需向量） |
 | 长期画像事实 | MySQL `mem_entry`（memory_type='long'） | Milvus 索引行（瘦索引）、对话注入 | — |
 | 语义向量 | Milvus（派生索引） | 长期召回的相似度候选 | 禁止在 Milvus 存权威业务字段（见 D6 瘦索引） |

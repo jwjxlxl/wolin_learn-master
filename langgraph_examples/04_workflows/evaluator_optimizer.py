@@ -106,4 +106,4 @@ def code_optimizer(provider: str = "ollama"):
 
 
 if __name__ == "__main__":
-    code_optimizer()
+    code_optimizer(provider="qwen")

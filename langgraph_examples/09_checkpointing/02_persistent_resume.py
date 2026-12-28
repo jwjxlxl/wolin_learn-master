@@ -128,6 +128,7 @@ def resume_after_crash():
 if __name__ == "__main__":
     # 命令行参数：python 02_persistent_resume.py resume  → 只执行「恢复」
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
+    print(f"执行脚本的时候传递的参数{mode}")
     if mode == "resume":
         resume_after_crash()
     else:
